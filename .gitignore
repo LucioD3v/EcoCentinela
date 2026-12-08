@@ -1,0 +1,30 @@
+# Amplify (per the Amplify docs: do not commit build output, local DB secrets, or local state)
+.amplify/
+.secrets/
+amplify.local.json
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Test and tooling output
+playwright-report/
+test-results/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal Kiro settings that may hold paths or tokens (specs and steering ARE committed)
+.kiro/settings/
