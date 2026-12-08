@@ -56,9 +56,9 @@
 
 ## M0. Foundations, accounts, Agent Toolkit proof (Dec 7 to 9)
 
-- [ ] 0.1 Confirm eligibility and choose the license
+- [x] 0.1 Confirm eligibility and choose the license
   - Check the Rules page: age 18 or older, builder.aws.com profile exists, country is not excluded, not an Amazon or AWS employee, and no clause that affects the entrant's employer or contractor status. Choose the repository license (MIT) and add `LICENSE`. **Join the hackathon on Builder Center (+ Join) and start the project (draft).**
-  - **Status 2026-12-08:** MIT chosen and `LICENSE` added (closes Q-6). Age, Builder profile, and country were stated by the entrant. **Pending:** the entrant reads the Rules page and confirms the exclusions and the employee clause, then joins the hackathon and starts the project.
+  - **Status 2026-12-08:** MIT chosen and `LICENSE` added (closes Q-6). Age, Builder profile, and country were stated by the entrant. Rules read and eligibility confirmed by the entrant, who joined the hackathon (+ Join) as an individual. Starting the project draft happens in task 1.10.
   - Verify: a note in `docs/evidence/eligibility.md` (no personal data) states each check and the license decision, with every row filled and the join confirmed (closes Q-6).
   - _Req: R15.10, R15.9, R15.12_
 
@@ -99,7 +99,7 @@
   - Verify: screenshot of the answer in `docs/evidence/agent-toolkit/02-steering-check.png`.
   - _Req: R16.2_
 
-- [ ] 0.9 Repository hygiene and first commit of the specs
+- [x] 0.9 Repository hygiene and first commit of the specs
   - Add `.gitignore` (at least `.amplify/`, `.secrets/`, `amplify.local.json`, `.env*`, `node_modules/`, `.next/`, `coverage/`), `LICENSE`, and commit `.kiro/` and `README.md`.
   - Verify: `git status` is clean, `git log` shows the spec commit, and `git ls-files | Select-String "secret|\.env"` returns nothing.
   - _Req: R9.7, R15.5, R16.1_

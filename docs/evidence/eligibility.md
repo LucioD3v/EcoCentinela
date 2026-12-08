@@ -6,10 +6,10 @@ Recorded 2026-12-08. No personal documents or private data are stored here.
 | --- | --- | --- |
 | 18 years or older | Yes (stated by the entrant) | Entrant |
 | builder.aws.com profile | Yes: <https://builder.aws.com/community/@luciomsp> | Public profile page |
-| Country not excluded | Entrant lives in Mexico and states that it is an eligible country. **Entrant must re-check against the Rules page exclusion list.** | Entrant, Rules page |
-| Not an Amazon or AWS employee | **To be confirmed by the entrant.** The public profile lists an AWS Community Builder role (not an Amazon or AWS employment) and a job at another company. | Public profile, Rules page |
-| Employer or contractor restrictions | **To be confirmed by the entrant.** Read the Rules page for any clause about employees of AWS partners or contractors, and check the employer's policy on outside projects and IP. | Rules page, employer |
-| Joined the hackathon on Builder Center (+ Join) | `TODO` | Builder Center |
+| Country not excluded | Mexico. The entrant read the Rules page and confirms the country is eligible. | Entrant, Rules page |
+| Not an Amazon or AWS employee | Confirmed by the entrant after reading the Rules page. The public profile lists an AWS Community Builder role, which is not Amazon or AWS employment. | Entrant, public profile, Rules page |
+| Employer or contractor restrictions | The entrant participates as an individual, in a personal capacity, and the project is unrelated to the entrant's employer. The entrant read the Rules page and reports no clause that blocks participation. | Entrant, Rules page |
+| Joined the hackathon on Builder Center (+ Join) | Yes, confirmed by the entrant on 2026-12-08 | Builder Center |
 
 ## License decision (closes Q-6)
 
