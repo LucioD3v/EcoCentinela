@@ -37,7 +37,7 @@ Each row links a real agent action under the skill to its saved output. Add rows
 
 Recorded as we go (useful for the article section "what I learned"):
 
-- 2026-12-08: the skill's reference `backend-available.md` confirmed what the spec assumed (no managed realtime, no scheduled jobs in the backend, polling and an external scheduler instead) and added three facts now reflected in the specs: Next.js must be 15.5.15 or later (or 16.x), newer `create-next-app` turns on Partial Prerendering which adds per-request server compute (use `--no-cache-components`), and secrets are set with `var set <NAME> --secret`.
+- 2026-12-08: the skill's reference `backend-available.md` confirmed what the spec assumed (no managed realtime, no scheduled jobs in the backend, polling and an external scheduler instead) and added three facts now reflected in the specs: Next.js must be 15.5.15 or later (or 16.x), newer `create-next-app` turns on Partial Prerendering which adds per-request server compute (remove the `cacheComponents` and `partialPrefetching` lines the template writes into `next.config.ts`), and secrets are set with `var set <NAME> --secret`.
 
 ## 4. What needed human help
 

@@ -110,8 +110,8 @@
 
 Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (access control, build cost, backend behavior) surface early.
 
-- [ ] 1.1 Scaffold the web app
-  - Create a Next.js (App Router, TypeScript) app with ESLint, Vitest, and a small CSS approach (Tailwind or CSS modules). **Constraints from the Amplify skill:** Next.js must be 15.5.15 or later on 15.x, or 16.2 or later (16.0 and 16.1 build with a warning), and newer `create-next-app` releases turn on Partial Prerendering (`cacheComponents`), which renders those pages on the server per request and uses compute allowance. Scaffold with `--no-cache-components`, and do not add route segment config that conflicts with it. Add `lib/config.ts` with every constant from `requirements.md` section 6, and `lib/i18n` with `en` and `es` stubs.
+- [x] 1.1 Scaffold the web app
+  - Create a Next.js (App Router, TypeScript) app with ESLint, Vitest, and a small CSS approach (Tailwind or CSS modules). **Constraints from the Amplify skill:** Next.js must be 15.5.15 or later on 15.x, or 16.2 or later (16.0 and 16.1 build with a warning), and newer `create-next-app` releases turn on Partial Prerendering (`cacheComponents`), which renders those pages on the server per request and uses compute allowance. `create-next-app` 16.5.1 has no flag for this and writes `cacheComponents: true` and `partialPrefetching: true` into `next.config.ts` by default, so remove both lines after scaffolding and do not add them back. Add `lib/config.ts` with every constant from `requirements.md` section 6, and `lib/i18n` with `en` and `es` stubs.
   - Verify: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` all pass. A unit test asserts every constant exists and has the documented default.
   - _Req: R16, section 6, R13.6_
   - _Design: 3_

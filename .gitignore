@@ -15,6 +15,12 @@ out/
 dist/
 coverage/
 
+# Next.js generated files
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+/build
+
 # Test and tooling output
 playwright-report/
 test-results/
