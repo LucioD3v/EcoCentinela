@@ -88,13 +88,13 @@
   - Verify: screenshot of the budget and a successful playground call in `docs/evidence/usage/`.
   - _Req: R12.8, R12.9_
 
-- [ ] 0.7 **[EVIDENCE]** Install the Amplify skill in the AWS Agent Toolkit
+- [x] 0.7 **[EVIDENCE]** Install the Amplify skill in the AWS Agent Toolkit
   - Run `aws agent-toolkit add-skill --skill-name aws-amplify`, then restart Kiro so the agent loads the skill. Also list installed skills with `aws agent-toolkit list-installed-skills`.
-  - **Status 2026-12-08:** skill v3 installed to Kiro (`aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro`, exit 0) and listed. Text evidence saved in `docs/evidence/agent-toolkit/01-install.txt` and `docs/AGENT_TOOLKIT_PROOF.md` started. **Pending:** restart Kiro and save the screenshot `01b-skill-in-kiro.png` that shows the skill loaded.
+  - **Status 2026-12-08:** skill v3 installed to Kiro (`aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro`, exit 0) and listed. Text evidence saved in `docs/evidence/agent-toolkit/01-install.txt` and `docs/AGENT_TOOLKIT_PROOF.md` started. Screenshot `01b-skill-in-kiro.png` saved: after restarting Kiro, the agent lists `aws-amplify` as its available skill.
   - Verify: terminal output of both commands is saved in `docs/evidence/agent-toolkit/01-install.txt`, plus a screenshot of the skill appearing in the agent's available skills. Start `docs/AGENT_TOOLKIT_PROOF.md` with the date, versions, and links.
   - _Req: R15.1, H-1_
 
-- [ ] 0.8 Make Kiro follow the project rules
+- [x] 0.8 Make Kiro follow the project rules
   - Confirm `.kiro/steering/amplify-free-tier.md` is loaded (it is marked `inclusion: always`) by asking the agent "What Amplify generation does this project use?" in a new session. The answer must say new Amplify (`amplifygen3`), not Gen 2.
   - Verify: screenshot of the answer in `docs/evidence/agent-toolkit/02-steering-check.png`.
   - _Req: R16.2_

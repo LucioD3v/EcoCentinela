@@ -2,7 +2,7 @@
 
 Hackathon requirement H-1: proof that the **Amplify skill** was installed in the **AWS Agent Toolkit** and used to build the app. This file is the index of that proof. Raw outputs and screenshots live in `docs/evidence/agent-toolkit/`.
 
-Status: **started 2026-12-08** (task 0.7). Completed in task 9.1.
+Status: **installation proven 2026-12-08** (tasks 0.7 and 0.8). Evidence of use is added from M1 and completed in task 9.1.
 
 ## 1. Installation
 
@@ -15,7 +15,8 @@ Status: **started 2026-12-08** (task 0.7). Completed in task 9.1.
 | AWS CLI version | 2.43.3 (Agent Toolkit commands need 2.35.0 or later) |
 | Source docs | [Deploy with AI coding agents](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html), [Agent Toolkit: AWS CLI](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/aws-cli.html) |
 | Evidence | `evidence/agent-toolkit/00-toolchain.txt`, `evidence/agent-toolkit/01-install.txt` |
-| Screenshot of the skill loaded in Kiro | `TODO` (`evidence/agent-toolkit/01b-skill-in-kiro.png`, after restarting Kiro) |
+| Screenshot of the skill loaded in Kiro | `evidence/agent-toolkit/01b-skill-in-kiro.png` (2026-12-08: the agent lists `aws-amplify` as its available skill) |
+| Screenshot of the project steering loaded | `evidence/agent-toolkit/02-steering-check.png` (2026-12-08: in a new session the agent answers that the project uses Amplify Gen 3, `aws amplifygen3`, and not Gen 2) |
 
 What the skill is: a set of Markdown instructions (`SKILL.md` and about 100 reference files) that teach the agent the `aws amplifygen3` CLI (Amplify Gen 3), including its guardrails. For example, it requires the user's explicit approval before a production deploy or a delete. It also says Gen 3 is the default for new apps.
 
