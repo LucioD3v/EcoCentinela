@@ -1,0 +1,17 @@
+Cost guardrails and Bedrock access check - 2026-12-08
+(Task 0.6 / R12.8 / R12.9. Account ID and notification e-mail address are intentionally not recorded.)
+
+AWS Budgets
+- Budget name: ecocentinela-monthly-5usd
+- Type: COST, period MONTHLY, limit 5.00 USD
+- Cost types: credits and refunds NOT included in the calculation, so the budget tracks gross usage and alerts even while promotional credits cover the bill
+- Notifications (e-mail subscriber on each): ACTUAL > 50%, ACTUAL > 80%, ACTUAL > 100%, FORECASTED > 100%
+- Verified with: aws budgets describe-budget, describe-notifications-for-budget, describe-subscribers-for-notification (us-east-1)
+
+Amazon Bedrock (us-east-1)
+- amazon.nova-lite-v1:0   text+image+video input, ON_DEMAND and INFERENCE_PROFILE, ACTIVE
+- amazon.nova-2-lite-v1:0 text+image+video input, INFERENCE_PROFILE only (us.amazon.nova-2-lite-v1:0, global.amazon.nova-2-lite-v1:0), ACTIVE
+- amazon.nova-pro-v1:0    text+image+video input, ON_DEMAND and INFERENCE_PROFILE, ACTIVE
+- Test call: converse, model amazon.nova-lite-v1:0, prompt "Reply with the single word OK."
+  reply "OK." | inputTokens 7 | outputTokens 3 | latency 251 ms | exit 0
+  (no separate model-access request was needed for Nova Lite)

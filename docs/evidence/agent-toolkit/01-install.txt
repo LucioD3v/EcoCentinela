@@ -1,4 +1,4 @@
-﻿Agent Toolkit: Amplify skill install - 2026-12-08, local machine time
+Agent Toolkit: Amplify skill install - 2026-12-08, local machine time
 (Task 0.7 / R15.1 / H-1)
 
 > aws agent-toolkit search-skills --search-query amplify   (excerpt)

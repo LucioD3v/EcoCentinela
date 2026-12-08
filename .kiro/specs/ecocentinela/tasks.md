@@ -71,9 +71,9 @@
   - Verify: decision D-1 in `requirements.md` is marked "confirmed" with the source, or the fallback plan is chosen and the affected design sections are listed.
   - _Req: D-1, R12.1, R15.1_
 
-- [ ] 0.4 Install and verify the toolchain on the development machine
+- [x] 0.4 Install and verify the toolchain on the development machine
   - Install AWS CLI v2 (for example `winget install Amazon.AWSCLI`), Docker Desktop (or Finch), and confirm Node 22.12 or later and npm 10 or later (Node 24 and npm 11 are already present).
-  - **Status 2026-12-08:** AWS CLI 2.43.3 installed and `aws amplifygen3` works (no apps yet). Node and npm meet the minimum. **Docker (or Finch) is still missing**; it is only needed from task 2.1, so it can wait but must be done before M2.
+  - **Status 2026-12-08:** AWS CLI 2.43.3 installed and `aws amplifygen3` works (no apps yet). Node and npm meet the minimum. Docker Desktop 29.10.1 is installed and running (checked with `docker version` and `docker pull hello-world`). Docker has only about 1.9 GB of memory assigned, so raise it in Docker Desktop settings if the local backend in task 2.1 is slow or restarts.
   - Verify: `aws --version` shows v2, `aws amplifygen3 help` lists `create` and `deploy`, `docker version` works, `node -v` and `npm -v` meet the minimum. Paste outputs into `docs/evidence/agent-toolkit/00-toolchain.txt`.
   - _Req: R15.1, assumption 2_
 
@@ -82,7 +82,7 @@
   - Verify: `aws sts get-caller-identity` returns the expected account. The chosen Region is written to `docs/ARCHITECTURE.md`.
   - _Req: assumption 1, R9.7_
 
-- [ ] 0.6 Set cost guardrails before any paid call
+- [x] 0.6 Set cost guardrails before any paid call
   - Create an AWS Budgets monthly cost budget (for example USD 5) with email alerts at 50%, 80%, and 100%. Confirm the account's Free Plan or credit status in the Billing console. Open Bedrock and make sure the chosen model can be invoked from the account (a one-time call in the console playground).
   - Verify: screenshot of the budget and a successful playground call in `docs/evidence/usage/`.
   - _Req: R12.8, R12.9_
@@ -709,3 +709,4 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 2. The production URL is public, on the Basic plan, and passes the pre-submission checklist (10.1).
 3. The repository, video, article, and evidence match the live app and each other.
 4. Submitted at least 6 days before January 15.
+

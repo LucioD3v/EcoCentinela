@@ -1,4 +1,4 @@
-﻿Toolchain check - 2026-12-08, local machine time
+Toolchain check - 2026-12-08, local machine time
 (Task 0.4 / R15.1. Account IDs and credentials are intentionally not recorded.)
 
 > aws --version
@@ -15,7 +15,8 @@ No apps found in this account and region.
 Create one with 'aws amplifygen3 create'.
 
 > docker version
-NOT INSTALLED yet (needed for the local backend from task 2.1; Finch is the alternative).
-
+client 29.10.1, server 29.10.1 (Docker Desktop, linux engine), 8 CPUs, about 1.9 GB memory assigned to Docker
+docker pull hello-world: ok
 Region configured in the AWS CLI profile: us-east-1
+
 
