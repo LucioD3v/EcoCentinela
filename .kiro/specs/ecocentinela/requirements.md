@@ -35,7 +35,9 @@ Mapping from the originally requested capability to the capability used in this 
 | S3 with client-side compression | Amplify S3 integration, presigned uploads, client-side compression | Unchanged in intent. |
 | Lambda invoking Bedrock | Server code in the Next.js app (route handlers) using the Amplify Bedrock integration | Amplify docs list this as the first choice for requests that come from the website. A standalone Lambda is allowed for scheduled or long jobs. |
 
-**Fallback.** If task 0.3 (confirm hackathon expectations) shows that Gen 2 is acceptable or preferred, the product requirements R1 to R18 below stay valid. Only `design.md` sections 3 to 6 would change.
+**Status: confirmed on 2026-12-08 (task 0.3).** Evidence: the hackathon page says "the new AWS Amplify"; the AWS announcement "Reintroducing AWS Amplify" describes hosting, PostgreSQL, Auth, and the Data API in one service; and the installed `aws-amplify` skill (v3) names Gen 3 (`amplify.jsonc`, `aws amplifygen3`) as the default for new apps and says that Gen 3 is free on the Basic plan. The skill's `backend-available.md` also lists managed realtime subscriptions and scheduled jobs as not available, and recommends client polling and an external scheduler, which matches AD-4 and AD-11. The fallback below is therefore not needed unless the rules change.
+
+**Fallback.** If the rules change and Gen 2 becomes acceptable or preferred, the product requirements R1 to R18 below stay valid. Only `design.md` sections 3 to 6 would change.
 
 ### D-2. Judging criteria naming
 

@@ -1,0 +1,28 @@
+﻿Agent Toolkit: Amplify skill install - 2026-12-08, local machine time
+(Task 0.7 / R15.1 / H-1)
+
+> aws agent-toolkit search-skills --search-query amplify   (excerpt)
+name: aws-amplify | skillVersion: v3 | categories: aws-core
+description starts: "AWS Amplify, the default for deploying or hosting any website or web app on AWS ... Gen 3 (amplify.jsonc, aws amplifygen3), free on the Basic plan ..."
+
+> aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro
+Installed aws-amplify (v3) to Kiro - ~/.kiro/skills.
+exit code: 0
+
+> aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Kiro",
+            "name": "aws-amplify",
+            "path": "~/.kiro/skills\\aws-amplify\\SKILL.md"
+        }
+    ]
+}
+
+Skill metadata file (~/.kiro/skills/aws-amplify/.aws-skill-metadata):
+{"version": "v3"}
+
+Skill entry point: ~/.kiro/skills/aws-amplify/SKILL.md (plus 100+ files under references/).
+Home directory shown as ~ for privacy.
+

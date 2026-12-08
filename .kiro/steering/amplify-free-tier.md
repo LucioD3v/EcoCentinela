@@ -15,6 +15,7 @@ Specs: `.kiro/specs/ecocentinela/requirements.md`, `design.md`, `tasks.md`. Read
 - The new backend has **no realtime subscriptions**. Use the polling module (`design.md` section 6.2).
 - Roles come from the `validators` table. Never from token claims or editable user fields.
 - Use the Amplify skill (`aws-amplify`) for Amplify operations whenever possible. Installed with `aws agent-toolkit add-skill --skill-name aws-amplify`. The hackathon requires proof that it was installed and used, so prefer letting the skill run `aws amplifygen3 ...` commands, and save evidence under `docs/evidence/agent-toolkit/` (see `tasks.md`, tasks 0.7, 1.2, 1.3, 9.1).
+- The installed skill has detailed references in `~/.kiro/skills/aws-amplify/references/`. Start with `backend-available.md` (what exists and what does not: no managed realtime, no scheduled jobs in the backend, no PostGIS locally) and `getting-started.md` (Next.js version rules, adapters). Next.js must be 15.5.15 or later on 15.x, or 16.2 or later. Scaffold with `--no-cache-components` so pages stay static. Never mix the Gen 2 and Gen 3 CLIs.
 - Authoritative docs (read before guessing):
   - https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.md
   - https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html
@@ -77,7 +78,7 @@ Builds and server compute share one small allowance. Each deploy consumes it. Ta
 2. Never grant write access on AI fields (`severity`, `urgency`, `status`, `ai_*`) to `anon` or `authenticated`. Use route handlers with the service role.
 3. Create views with `security_invoker = true`. Write `security definer` functions only in schema `private` unless the app calls them, always with `set search_path = ''`.
 4. Run `aws amplifygen3 db lint --env preview --fail-on error` before every production deploy. Run `npm run test:rls` before every deploy.
-5. Secrets and demo credentials live in Amplify variables (`aws amplifygen3 var set`) or `${env:NAME}` references. Never in git. Never print them. Never put them in `amplify.jsonc`.
+5. Secrets and demo credentials live in Amplify secrets (`aws amplifygen3 var set <NAME> --secret`) or `${env:NAME}` references. Never in git. Never print them. Never put them in `amplify.jsonc`.
 6. Never commit `.secrets/`, `amplify.local.json`, `.env*`, or `.amplify/`.
 7. The S3 bucket blocks all public access. Serve images only through short-lived presigned URLs after a row-visibility check.
 

@@ -296,11 +296,11 @@ aws amplifygen3 integration connect s3 --name ecocentinela-storage --id <bucket>
 aws amplifygen3 integration connect bedrock --name ecocentinela-ai --arn <model-or-inference-profile-arn> --env preview --env production
 
 # Secrets (never commit these)
-aws amplifygen3 var set DEMO_CITIZEN_EMAIL <value>
-aws amplifygen3 var set DEMO_CITIZEN_PASSWORD <value>
-aws amplifygen3 var set DEMO_VALIDATOR_EMAIL <value>
-aws amplifygen3 var set DEMO_VALIDATOR_PASSWORD <value>
-aws amplifygen3 var set CRON_TOKEN <value>
+aws amplifygen3 var set DEMO_CITIZEN_EMAIL <value> --secret
+aws amplifygen3 var set DEMO_CITIZEN_PASSWORD <value> --secret
+aws amplifygen3 var set DEMO_VALIDATOR_EMAIL <value> --secret
+aws amplifygen3 var set DEMO_VALIDATOR_PASSWORD <value> --secret
+aws amplifygen3 var set CRON_TOKEN <value> --secret
 
 # Deploy
 aws amplifygen3 deploy                    # preview

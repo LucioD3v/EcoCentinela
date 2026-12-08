@@ -498,7 +498,7 @@ Highlight rules (R7.11): a hazard is **forecast-relevant** when its status is op
 
 1. The landing page shows **Try as Citizen** and **Try as Brigadista**.
 2. A click calls `POST /api/demo-login` with `{ role }`.
-3. The route reads `DEMO_CITIZEN_EMAIL`, `DEMO_CITIZEN_PASSWORD`, `DEMO_VALIDATOR_EMAIL`, `DEMO_VALIDATOR_PASSWORD` from Amplify environment variables (set with `aws amplifygen3 var set`), signs the account in, and returns the session in the mechanism chosen after the spike in task 2.6 (candidates: a session cookie set by the auth endpoint, or a token returned to the client SDK).
+3. The route reads `DEMO_CITIZEN_EMAIL`, `DEMO_CITIZEN_PASSWORD`, `DEMO_VALIDATOR_EMAIL`, `DEMO_VALIDATOR_PASSWORD` from Amplify secrets (set with `aws amplifygen3 var set <NAME> --secret`), signs the account in, and returns the session in the mechanism chosen after the spike in task 2.6 (candidates: a session cookie set by the auth endpoint, or a token returned to the client SDK).
 4. The UI then shows a "Demo mode: sample data" ribbon and a role switcher.
 
 Exposure analysis: any visitor can obtain a demo session, so the demo accounts hold no power outside the `demo` neighborhood and demo-flagged rows (section 4.2). Demo data is reset on a schedule by the keep-alive workflow.

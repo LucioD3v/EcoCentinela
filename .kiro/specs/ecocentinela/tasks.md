@@ -66,17 +66,18 @@
   - Verify: file exists and matches section 3 of `requirements.md`. Differences are fixed in the spec.
   - _Req: R15, section 3_
 
-- [ ] 0.3 **[SPIKE]** Confirm the Amplify generation expectation (closes Q-1)
+- [x] 0.3 **[SPIKE]** Confirm the Amplify generation expectation (closes Q-1)
   - Read the Builder Center hackathon FAQ or Q&A, and the Amplify "Deploy with AI coding agents" page. If anything is unclear, ask in the Builder Center channel for the hackathon. Record the answer and date.
   - Verify: decision D-1 in `requirements.md` is marked "confirmed" with the source, or the fallback plan is chosen and the affected design sections are listed.
   - _Req: D-1, R12.1, R15.1_
 
 - [ ] 0.4 Install and verify the toolchain on the development machine
   - Install AWS CLI v2 (for example `winget install Amazon.AWSCLI`), Docker Desktop (or Finch), and confirm Node 22.12 or later and npm 10 or later (Node 24 and npm 11 are already present).
+  - **Status 2026-12-08:** AWS CLI 2.43.3 installed and `aws amplifygen3` works (no apps yet). Node and npm meet the minimum. **Docker (or Finch) is still missing**; it is only needed from task 2.1, so it can wait but must be done before M2.
   - Verify: `aws --version` shows v2, `aws amplifygen3 help` lists `create` and `deploy`, `docker version` works, `node -v` and `npm -v` meet the minimum. Paste outputs into `docs/evidence/agent-toolkit/00-toolchain.txt`.
   - _Req: R15.1, assumption 2_
 
-- [ ] 0.5 Prepare the AWS account and credentials
+- [x] 0.5 Prepare the AWS account and credentials
   - Choose the Region (one of: US East N. Virginia, US East Ohio, US West Oregon, Europe Ireland, Europe London, Europe Stockholm, Asia Pacific Mumbai, Sydney, Tokyo) that also offers the Bedrock model you will use. Sign in with short-lived credentials (for example IAM Identity Center) and avoid long-lived root keys.
   - Verify: `aws sts get-caller-identity` returns the expected account. The chosen Region is written to `docs/ARCHITECTURE.md`.
   - _Req: assumption 1, R9.7_
@@ -87,7 +88,8 @@
   - _Req: R12.8, R12.9_
 
 - [ ] 0.7 **[EVIDENCE]** Install the Amplify skill in the AWS Agent Toolkit
-  - Run `aws agent-toolkit add-skill --skill-name aws-amplify`, then restart Kiro so the agent loads the skill. Also list installed skills with the command documented on the AWS CLI page of the Agent Toolkit user guide (confirm the exact subcommand there).
+  - Run `aws agent-toolkit add-skill --skill-name aws-amplify`, then restart Kiro so the agent loads the skill. Also list installed skills with `aws agent-toolkit list-installed-skills`.
+  - **Status 2026-12-08:** skill v3 installed to Kiro (`aws agent-toolkit add-skill --skill-name aws-amplify --agent kiro`, exit 0) and listed. Text evidence saved in `docs/evidence/agent-toolkit/01-install.txt` and `docs/AGENT_TOOLKIT_PROOF.md` started. **Pending:** restart Kiro and save the screenshot `01b-skill-in-kiro.png` that shows the skill loaded.
   - Verify: terminal output of both commands is saved in `docs/evidence/agent-toolkit/01-install.txt`, plus a screenshot of the skill appearing in the agent's available skills. Start `docs/AGENT_TOOLKIT_PROOF.md` with the date, versions, and links.
   - _Req: R15.1, H-1_
 
@@ -108,7 +110,7 @@
 Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (access control, build cost, backend behavior) surface early.
 
 - [ ] 1.1 Scaffold the web app
-  - Create a Next.js (App Router, TypeScript) app with ESLint, Vitest, and a small CSS approach (Tailwind or CSS modules). Add `lib/config.ts` with every constant from `requirements.md` section 6, and `lib/i18n` with `en` and `es` stubs.
+  - Create a Next.js (App Router, TypeScript) app with ESLint, Vitest, and a small CSS approach (Tailwind or CSS modules). **Constraints from the Amplify skill:** Next.js must be 15.5.15 or later on 15.x, or 16.2 or later (16.0 and 16.1 build with a warning), and newer `create-next-app` releases turn on Partial Prerendering (`cacheComponents`), which renders those pages on the server per request and uses compute allowance. Scaffold with `--no-cache-components`, and do not add route segment config that conflicts with it. Add `lib/config.ts` with every constant from `requirements.md` section 6, and `lib/i18n` with `en` and `es` stubs.
   - Verify: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` all pass. A unit test asserts every constant exists and has the documented default.
   - _Req: R16, section 6, R13.6_
   - _Design: 3_
@@ -190,7 +192,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
   - _Design: 4.3_
 
 - [ ] 2.6 **[SPIKE]** One-click demo sign-in (closes Q-3)
-  - Read the auth session pages (sessions and server-side rendering). Prototype `POST /api/demo-login` using the two demo accounts from environment variables and decide the session handoff. Create demo users with a script `scripts/seed-demo-users.ts` and set their credentials with `aws amplifygen3 var set`. Insert the demo validator row for neighborhood `demo` with `scripts/grant-validator.ts`.
+  - Read the auth session pages (sessions and server-side rendering). Prototype `POST /api/demo-login` using the two demo accounts from environment variables and decide the session handoff. Create demo users with a script `scripts/seed-demo-users.ts` and set their credentials with `aws amplifygen3 var set <NAME> --secret` (secrets are read at runtime by server code and are never `NEXT_PUBLIC_*`). Insert the demo validator row for neighborhood `demo` with `scripts/grant-validator.ts`.
   - Verify: from a private window, one click on "Try as Citizen" and one on "Try as Brigadista" lead to signed-in states with no typing. The credentials are absent from the page source and from git. Decision recorded in `design.md` section 6.4.
   - _Req: R8.2, R8.3, R8.4, R8.6_
   - _Design: 6.4_

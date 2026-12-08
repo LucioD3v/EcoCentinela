@@ -1,0 +1,21 @@
+﻿Toolchain check - 2026-12-08, local machine time
+(Task 0.4 / R15.1. Account IDs and credentials are intentionally not recorded.)
+
+> aws --version
+aws-cli/2.43.3 Python/3.14.10 Windows/11 exe/AMD64
+
+> node -v
+v24.19.0
+
+> npm -v
+11.17.0
+
+> aws amplifygen3 app list
+No apps found in this account and region.
+Create one with 'aws amplifygen3 create'.
+
+> docker version
+NOT INSTALLED yet (needed for the local backend from task 2.1; Finch is the alternative).
+
+Region configured in the AWS CLI profile: us-east-1
+
