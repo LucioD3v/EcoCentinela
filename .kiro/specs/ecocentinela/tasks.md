@@ -57,13 +57,14 @@
 ## M0. Foundations, accounts, Agent Toolkit proof (Dec 7 to 9)
 
 - [ ] 0.1 Confirm eligibility and choose the license
-  - Check the Rules page: age 18 or older, builder.aws.com profile exists, country is not excluded. Choose the repository license (proposal: MIT) and add `LICENSE`.
-  - Verify: a note in `docs/evidence/eligibility.md` (no personal data) states each check and the license decision (closes Q-6).
-  - _Req: R15.10, R15.9_
+  - Check the Rules page: age 18 or older, builder.aws.com profile exists, country is not excluded, not an Amazon or AWS employee, and no clause that affects the entrant's employer or contractor status. Choose the repository license (MIT) and add `LICENSE`. **Join the hackathon on Builder Center (+ Join) and start the project (draft).**
+  - **Status 2026-12-08:** MIT chosen and `LICENSE` added (closes Q-6). Age, Builder profile, and country were stated by the entrant. **Pending:** the entrant reads the Rules page and confirms the exclusions and the employee clause, then joins the hackathon and starts the project.
+  - Verify: a note in `docs/evidence/eligibility.md` (no personal data) states each check and the license decision, with every row filled and the join confirmed (closes Q-6).
+  - _Req: R15.10, R15.9, R15.12_
 
-- [ ] 0.2 Snapshot the rules
+- [x] 0.2 Snapshot the rules
   - Save the hackathon page text and date to `docs/evidence/rules-2026-12-07.md`. List the five submission requirements and the four criteria.
-  - Verify: file exists and matches section 3 of `requirements.md`. Differences are fixed in the spec.
+  - Verify: file exists and matches section 3 of `requirements.md`. Differences are fixed in the spec. (Done: two differences found and applied, R15.12 and R15.13. The full Rules page was not readable by the tool, so the entrant reads it in task 0.1.)
   - _Req: R15, section 3_
 
 - [x] 0.3 **[SPIKE]** Confirm the Amplify generation expectation (closes Q-1)
@@ -155,9 +156,14 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 - [ ] 1.9 Connect Bedrock with a temporary pinned model
   - Run `aws amplifygen3 integration connect bedrock --name ecocentinela-ai --arn <model or inference profile ARN> --env preview`. Download variables with `aws amplifygen3 var download .env.local --env preview`. Make one image call from a local script with the Converse API.
-  - Verify: the script prints a model response and token usage. `BEDROCK_REGION` and `BEDROCK_MODEL_ID` are set. The model is re-pinned in 4.3.
+  - Verify: the script prints a model response and token usage. `BEDROCK_REGION` and `BEDROCK_MODEL_ID` are set. The model is re-pinned in 4.3. (Note: in `us-east-1`, `amazon.nova-lite-v1:0` supports on-demand calls, while Nova 2 Lite needs an inference profile such as `us.amazon.nova-2-lite-v1:0`. Nova Lite was already invoked successfully in task 0.6.)
   - _Req: R3.1, R3.10_
   - _Design: 8.1_
+
+- [ ] 1.10 Publish a first version of the project on Builder Center
+  - After the first live URL exists (task 1.3) and the production URL is public (task 1.7): in the Builder Center project, fill the title (up to 255 characters), the description (up to 512 characters), a short body (problem, what it does, status "in development"), the repository link, the live link, a cover image, and the tag `#social-good`, then **publish**. Publishing is submitting, and an unpublished draft cannot be published after the end date. Keep editing the project until the end date.
+  - Verify: the project appears in the hackathon's Projects tab. Both links open in a private window. A dated screenshot is saved in `docs/evidence/screenshots/`.
+  - _Req: R15.12, R15.13, R15.8_
 
 ---
 
@@ -656,9 +662,9 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
   - _Req: R15 (all)_
 
 - [ ] 10.2 Submit on Builder Center
-  - Fill the form with the live URL, repo link, video, article, the tag `#social-good`, and the proof. Save the confirmation.
-  - Verify: submission confirmation screenshot saved. Re-open the submission page and click each link.
-  - _Req: R15.3 to R15.8_
+  - The project was already published in task 1.10, so this step **updates** it: live URL, repo link, video, article (body or linked post), the tag `#social-good`, a cover image, and the proof. Respect the limits (title up to 255 characters, description up to 512 characters, up to five tags). Check the displayed time zone against Mexico time before the final edit. Save the confirmation.
+  - Verify: screenshot of the published project saved. Re-open the project page in a private window and click each link. The project still shows as published (not draft).
+  - _Req: R15.3 to R15.8, R15.13_
 
 - [ ] 10.3 Post-submission freeze policy
   - Tag `submitted`. Make no feature changes before Gate 1. Only fixes for outages or data errors, each with a deploy-budget check.
@@ -698,7 +704,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 | R12 Free-tier compliance | 0.6, 1.4 to 1.6, 3.4, 3.11, 7.4 to 7.8, 10.3 |
 | R13 Reliability and accessibility | 3.1, 3.2, 3.15, 7.4, 7.5, 8.1 to 8.3 |
 | R14 Seed and evaluation data | 3.9, 4.3, 5.8, 5.15 |
-| R15 Submission readiness | 0.1, 0.2, 0.7, 1.2, 1.3, 8.8, 9.1 to 9.8, 10.1 to 10.4 |
+| R15 Submission readiness | 0.1, 0.2, 0.7, 1.2, 1.3, 1.10, 8.8, 9.1 to 9.8, 10.1 to 10.4 |
 | R16 Spec-driven development | 0.8, 0.9, 1.1, 7.11, all `_Req:_` tags |
 | R17 Before/After mitigation verification | 3.9, 5.9 to 5.16, 6.8, 7.10 |
 | R18 Offline report queue | 3.6, 3.10 to 3.15, 5.12, 5.13, 8.5 |

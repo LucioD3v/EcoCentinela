@@ -374,6 +374,7 @@ Tunable constants live in `lib/config.ts` (defaults are listed in `requirements.
 | GitHub repository with code and README | In progress | This repository |
 | Demo video under 3 minutes | `TODO` | Link above |
 | Article of 500+ words (overview, why it matters, "aha" moment, tip or community resource, lessons learned, running cost) | `TODO` | `docs/article/ARTICLE.md` and link above |
+| Joined the hackathon and published the project early (publishing is submitting) | `TODO` | Screenshot in `docs/evidence/screenshots/` |
 | Category tag `#social-good` on the Builder Center project | `TODO` | Submission screenshot |
 | Original, unpublished work | Yes | Commit history from 2026-12-07 |
 
@@ -413,4 +414,4 @@ After the hackathon, if the project continues: SMS and push notifications to Bri
 - Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Maps rendered with [Leaflet](https://leafletjs.com/).
 - Demo images and their licenses: [`docs/image-credits.md`](docs/image-credits.md) (`TODO`).
 - AI models on Amazon Bedrock. Model and version are recorded with every result.
-- License: `TODO` (proposed: MIT). See `LICENSE` once added.
+- License: [MIT](LICENSE), copyright 2026 Vicente G. Guzmán Lucio.

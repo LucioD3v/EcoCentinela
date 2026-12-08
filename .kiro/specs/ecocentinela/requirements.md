@@ -379,6 +379,8 @@ Notation: requirements use the EARS pattern ("WHEN ... THE SYSTEM SHALL ..."). P
 | R15.9 | THE WORK SHALL be original and unpublished before the hackathon, and every third-party asset and library SHALL be credited. | MUST |
 | R15.10 | THE ENTRANT SHALL confirm eligibility (18 or older, builder.aws.com profile, eligible country) in task 0.1. | MUST |
 | R15.11 | THE MAINTAINER SHALL keep the app live and stable after submission (Gate 1 week of Jan 18, Gate 2 week of Jan 25, finalist revisions week of Feb 1, Gate 3 week of Feb 8, winners week of Feb 22). | MUST |
+| R15.12 | THE ENTRANT SHALL join the hackathon on Builder Center (**+ Join**, needs a Builder ID) and start the project, which unlocks the project form. | MUST |
+| R15.13 | BECAUSE publishing is submitting and a draft that is still unpublished at the end date cannot be published or win, THE ENTRANT SHALL **publish a first version of the project as soon as there is a live URL** (target: M1) and keep editing it until the end date. The project form limits are: title up to 255 characters, description up to 512 characters, a rich-text body, repository and live-demo links, a cover image, and up to five tags (one of them the category tag). | MUST |
 
 ### R16. Spec-driven development with Kiro
 
@@ -566,7 +568,7 @@ The thresholds are engineering defaults, not meteorological standards. They SHAL
 | Q-3 | How does a server-side route hand a signed-in session to the browser for the one-click demo? | 2.6 |
 | Q-4 | Which Bedrock model gives the best accuracy, latency, and cost in the chosen Region (candidate: Amazon Nova Lite, also Nova 2 Lite and one Anthropic model)? | 4.3 |
 | Q-5 | What is the maximum request duration of server code on Amplify, and does the Basic plan change it? | 4.2 |
-| Q-6 | Which license for the repository? | 0.1 |
+| Q-6 | Which license for the repository? **Closed 2026-12-08: MIT, holder Vicente G. Guzmán Lucio** (see `docs/evidence/eligibility.md`). | 0.1 |
 | Q-7 | Which real neighborhood (if any) will be used for the demo, and where does a defensible population density figure come from? | 5.1 |
 | Q-8 | Does the pinned model accept two images in one Converse request, and what is the token cost of two 1280 px images? | 5.10 |
 | Q-9 | How reliable is IndexedDB persistence on iOS Safari (eviction, private mode), and does `navigator.storage.persist()` help? | 3.13 |
