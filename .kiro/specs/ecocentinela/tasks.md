@@ -160,7 +160,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
   - _Req: R12.2_
   - _Design: 11_
 
-- [ ] 1.6 Add continuous integration that never deploys
+- [x] 1.6 Add continuous integration that never deploys
   - `.github/workflows/ci.yml`: install, lint, type check, unit tests, `npm audit --omit=dev` (report only), secret scan (for example gitleaks), `npm run build`.
   - Verify: green run on GitHub for the latest commit. The workflow has no Amplify deploy step.
   - _Req: R9.7, R12.2_
