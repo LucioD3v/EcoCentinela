@@ -5,8 +5,9 @@
 | Implements | `requirements.md` and `design.md` |
 | Start | 2026-12-07 (hackathon launch) |
 | Hackathon deadline | January 15 (2027) |
-| Internal feature freeze | January 3 |
-| Internal submission target | January 8 to 9 (one week before the deadline) |
+| Internal feature freeze | **January 6** (re-planned on 2026-12-17, was January 3) |
+| Internal submission target | **January 11 to 12** (3 days before the deadline, was January 8 to 9) |
+| Plan status | Re-planned and approved by the entrant on 2026-12-17: the work started later than planned, and availability is reduced during the holidays. See "Fast track". |
 | Judging window to keep the app live | Weeks of January 18, January 25, February 1, February 8, and winners the week of February 22 |
 
 ## How to use this file
@@ -24,21 +25,43 @@
 
 | Milestone | Theme | Target dates | Exit gate |
 | --- | --- | --- | --- |
-| M0 | Foundations, accounts, Agent Toolkit proof | Dec 7 to 9 | Skill installed and evidenced, CLI works, budget alarm set |
-| M1 | Scaffold and first live deploy | Dec 9 to 12 | Public hello-world URL on Basic, CI green |
-| M2 | Backend, auth, roles, RLS, demo login | Dec 12 to 17 | RLS tests pass, one-click demo sign-in works on preview |
-| M3 | Map, reporting, compression, S3, **offline queue (E3)** | Dec 17 to 23 | A citizen can report with photo, also offline, and see it on the map |
-| M4 | Bedrock triage | Dec 21 to 26 | Triage result with severity, urgency, guidance, latency recorded |
-| M5 | Validation, clusters, impact, **Before/After mitigation verification (E1)** | Dec 26 to 31 | Cluster alert, a verified mitigation that clears it, and the impact metrics including mitigations |
-| M6 | Weather and Pre-Emergency Mode, **highlights (E2)** | Dec 30 to Jan 1 | Forecast, risk levels, re-ranking, highlights on map and feed, simulation |
-| M7 | Cost transparency, free-tier guardrails, **modal and demo scenarios (E4)** | Dec 31 to Jan 3 | Costs view, modal, scenario helper, keep-alive, usage snapshot. **Feature freeze Jan 3** |
-| M8 | Hardening and quality (no new features) | Jan 3 to 6 | Tests, accessibility, real-device checks, clean-clone README run |
-| M9 | Submission assets | Jan 4 to 8 | Video, article, README, evidence complete |
-| M10 | Submit and sustain | Jan 8 to 9, then to Feb 22 | Submission accepted, live URL verified, gate checks logged |
+| M0 | Foundations, accounts, Agent Toolkit proof | Dec 7 to 17 (done) | Skill installed and evidenced, CLI works, budget alarm set |
+| M1 | Scaffold and first live deploy | Dec 17 to 19 | Public URL on Basic (preview done 2026-12-17), CI green, S3 and Bedrock connected, project published on Builder Center |
+| M2 | Backend, auth, roles, RLS, demo login | Dec 18 to 21 | RLS tests pass, one-click demo sign-in works on preview |
+| M3 | Map, reporting, compression, S3, **offline queue (E3)** | Dec 21 to 26 | A citizen can report with photo, also offline, and see it on the map |
+| M4 | Bedrock triage | Dec 24 to 28 | Triage result with severity, urgency, guidance, latency recorded |
+| M5 | Validation, clusters, impact, **Before/After mitigation verification (E1)** | Dec 28 to Jan 2 | Cluster alert, a verified mitigation that clears it, and the impact metrics including mitigations |
+| M6 | Weather and Pre-Emergency Mode, **highlights (E2)** | Dec 31 to Jan 3 | Forecast, risk levels, re-ranking, highlights on map and feed, simulation |
+| M7 | Cost transparency, free-tier guardrails, **modal and demo scenarios (E4)** | Jan 2 to 5 | Costs view, modal, scenario helper, keep-alive, usage snapshot. **Feature freeze Jan 6** |
+| M8 | Hardening and quality (no new features) | Jan 6 to 9 | Tests, accessibility, real-device checks, clean-clone README run, production deploy |
+| M9 | Submission assets | Jan 7 to 11 | Video, article, README, evidence complete |
+| M10 | Submit and sustain | Jan 11 to 12, then to Feb 22 | Submission accepted, live URL verified, gate checks logged |
 
-**Slip rule.** If a milestone exit gate is missed by more than 2 days, cut from the cut list below before moving other dates. The submission target (Jan 8 to 9) does not move.
+**Slip rule.** If a milestone exit gate is missed by more than 2 days, cut from the cut list below before moving other dates. The submission target (Jan 11 to 12) does not move. The hard deadline is January 15, and the project is already published early (task 1.10), so a late miss still leaves a valid entry.
 
-**Scope note (v1.1).** Enhancements E1 to E4 add 17 tasks (3.10 to 3.15, 5.9 to 5.16, 6.8, 7.9, 7.10) and change 14 existing ones (2.3, 2.7, 3.1, 3.6, 3.9, 5.3, 5.7, 5.8, 6.4, 7.2, 8.5, 8.6, 9.2, 9.3). The old feature freeze task is now 7.11. M3, M5, M6, and M7 grew by 1 to 2 days each and now overlap. The freeze (Jan 3) and the submission target (Jan 8 to 9) did not move, so the cut list below is the pressure valve.
+**Checkpoints (go or no-go on scope).** Dec 23 (end of M2: backend and demo login work), Dec 28 (end of M3 and M4: report with photo and AI triage work end to end), Jan 2 (end of M5: mitigation verification works). At each checkpoint, anything behind schedule moves from "planned" to "stretch" in the list below.
+
+## Fast track (holiday availability)
+
+The entrant has reduced availability from now until about January 5. The plan therefore makes the agent do the work in large autonomous batches and keeps the entrant's own tasks few, short, and grouped.
+
+**1. Proposed pre-authorizations (preview only, pending the entrant's explicit yes).** Creating the S3 bucket (private, tiny), connecting the S3 and Bedrock integrations, creating the demo users, `aws amplifygen3 deploy` to `preview`, running the evaluation scripts (small Bedrock calls), and pushing commits to `main`. **Still needs a separate explicit yes:** any `--env production` deploy, any delete, any plan change, any action that could create a recurring cost.
+
+**2. The entrant's own tasks, in order (everything else is done by the agent).**
+
+| When | What the entrant does | Time |
+| --- | --- | --- |
+| Dec 18 | Verify the Budgets e-mail address, send a usage screenshot after the first deploy (task 1.5) | 5 min |
+| Dec 20 to 22 | Read and approve the demo-login behavior on a phone (2.6), pick or take the hazard photos for the demo set (3.9: 30 images and 12 Before/After pairs) | 1 to 2 h |
+| Dec 28 | Checkpoint call: confirm what is cut | 15 min |
+| Jan 6 to 8 | Real-device tests on an Android phone and an iPhone, airplane-mode test (8.5) | 1 h |
+| Jan 7 to 11 | Record the demo video, review and publish the article (9.3 to 9.5), final submission (10.1, 10.2) | 4 to 6 h |
+
+**3. Stretch items (planned, executed only if the checkpoint on Jan 2 shows the schedule is ahead).** Moved off the critical path now, so nobody spends time on them early: service worker for offline cold start (3.14), trend charts (R10.2) and the optional metrics (R10.6 d and e, R7.14), the "Alert cleared" display (R5.9) and the "Recently mitigated" layer (R6.8), "Copy as Markdown" in the modal (R11.9), and sample After photos outside demo mode. The MUST items in R17 and R18 stay on the critical path.
+
+**4. Working rules.** Several tasks per work session. Commit and push after each task that passes its Verify line. The agent writes the specs, tests, and docs as part of each task, so M8 and M9 stay short. One question at a time to the entrant, only when a decision or a screenshot is needed.
+
+**Scope note (v1.1).** Enhancements E1 to E4 add 17 tasks (3.10 to 3.15, 5.9 to 5.16, 6.8, 7.9, 7.10) and change 14 existing ones (2.3, 2.7, 3.1, 3.6, 3.9, 5.3, 5.7, 5.8, 6.4, 7.2, 8.5, 8.6, 9.2, 9.3). The old feature freeze task is now 7.11. M3, M5, M6, and M7 grew by 1 to 2 days each and now overlap. The schedule above was re-planned on 2026-12-17 (freeze Jan 6, submission Jan 11 to 12), so the cut list below is the pressure valve.
 
 **Cut list, in order:**
 
@@ -54,7 +77,7 @@
 
 ---
 
-## M0. Foundations, accounts, Agent Toolkit proof (Dec 7 to 9)
+## M0. Foundations, accounts, Agent Toolkit proof (Dec 7 to 17, done)
 
 - [x] 0.1 Confirm eligibility and choose the license
   - Check the Rules page: age 18 or older, builder.aws.com profile exists, country is not excluded, not an Amazon or AWS employee, and no clause that affects the entrant's employer or contractor status. Choose the repository license (MIT) and add `LICENSE`. **Join the hackathon on Builder Center (+ Join) and start the project (draft).**
@@ -106,7 +129,7 @@
 
 ---
 
-## M1. Scaffold and first live deploy (Dec 9 to 12)
+## M1. Scaffold and first live deploy (Dec 17 to 19)
 
 Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (access control, build cost, backend behavior) surface early.
 
@@ -167,7 +190,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M2. Backend, auth, roles, RLS, demo login (Dec 12 to 17)
+## M2. Backend, auth, roles, RLS, demo login (Dec 18 to 21)
 
 - [ ] 2.1 Add the backend and run it locally
   - Through the agent: `aws amplifygen3 local backend add`, then `aws amplifygen3 local run` (Docker running). Install the client SDK `@aws-amplifygen3/backend-client-js`.
@@ -221,7 +244,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M3. Map, reporting, compression, S3 (Dec 17 to 22)
+## M3. Map, reporting, compression, S3, offline queue (Dec 21 to 26)
 
 - [ ] 3.1 App shell, navigation, i18n, and landing page
   - Layout with bottom navigation on mobile. Landing page with the pitch, the **1-Click Demo Login** hero (two role buttons with one-line descriptions, above the fold), a header "Demo login" menu while signed out, "Explore as visitor", and live counters (verified hazards, active alerts). Language switch with persistence. Reserve header slots for the connectivity badge, the outbox badge, and the "Architecture & Free Tier Costs" button (filled in later tasks).
@@ -309,7 +332,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M4. Bedrock triage (Dec 21 to 26)
+## M4. Bedrock triage (Dec 24 to 28)
 
 - [ ] 4.1 Schema, prompts, and deterministic post-processing
   - `lib/ai/schema.ts` (Zod), `lib/ai/prompts.ts` (English and Spanish output instructions), `lib/ai/urgency.ts`, and the status rules from `design.md` section 8.5.
@@ -351,7 +374,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M5. Validation, clusters, impact, and Before/After mitigation verification (Dec 26 to 31)
+## M5. Validation, clusters, impact, and Before/After mitigation verification (Dec 28 to Jan 2)
 
 - [ ] 5.1 **[SPIKE]** Neighborhood data and density source (closes Q-7)
   - Decide the demo neighborhood. For the `demo` neighborhood use a clearly labeled illustrative density. If a real pilot area is named in the video or article, find a public census or open-data density figure with a license that allows use and store the source.
@@ -445,7 +468,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M6. Weather and Pre-Emergency Mode with highlights (Dec 30 to Jan 1)
+## M6. Weather and Pre-Emergency Mode with highlights (Dec 31 to Jan 3)
 
 - [ ] 6.1 **[SPIKE]** Open-Meteo client with cache
   - Verify the query parameters (`hourly`, `forecast_hours`, `timezone`) against the live Open-Meteo documentation. Implement the fetch in the browser with a 30-minute cache and stale fallback.
@@ -491,7 +514,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M7. Cost transparency and free-tier guardrails (Dec 31 to Jan 3, feature freeze Jan 3)
+## M7. Cost transparency, guardrails, modal, demo scenarios (Jan 2 to 5, feature freeze Jan 6)
 
 - [ ] 7.1 Cost model module
   - `lib/cost/model.ts` with constants (token prices with source and date, S3 price, image sizes, scenario volumes) and a calculator. Use the cost per triage measured in 4.3 and the cost per mitigation comparison measured in 5.10 (including the share of verified hazards that receive a claim, 40% as the default hypothesis).
@@ -546,14 +569,14 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
   - _Req: R8.9 to R8.13, R14.1, R9.6_
   - _Design: 6.7_
 
-- [ ] 7.11 **Feature freeze (Jan 3)**
+- [ ] 7.11 **Feature freeze (Jan 6)**
   - Merge or cut everything not complete. Update `tasks.md` with the final status and the cut items.
   - Verify: `git tag feature-freeze` exists. The remaining work list contains only bug fixes and documentation.
   - _Req: R16.1_
 
 ---
 
-## M8. Hardening and quality (Jan 3 to 6, no new features)
+## M8. Hardening and quality (Jan 6 to 9, no new features)
 
 - [ ] 8.1 Accessibility pass
   - Run axe and Lighthouse on landing, map, report, queue, impact, costs. Fix issues. Check keyboard-only operation of the report and queue flows, focus order, labels, contrast, and reduced-motion settings.
@@ -598,7 +621,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M9. Submission assets (Jan 4 to 8, overlaps M8)
+## M9. Submission assets (Jan 7 to 11, overlaps M8)
 
 - [ ] 9.1 **[EVIDENCE]** Assemble the Agent Toolkit proof
   - Finish `docs/AGENT_TOOLKIT_PROOF.md`: install output, skill list, and at least five dated examples of the agent using the skill (create, deploy, backend add, migration create, integration connect, logs or usage). Link the screenshots or transcripts. Add a short paragraph on what the skill got right and what it needed help with.
@@ -642,7 +665,7 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
 
 ---
 
-## M10. Submit and sustain (Jan 8 to 9, then through Feb 22)
+## M10. Submit and sustain (Jan 11 to 12, then through Feb 22)
 
 - [ ] 10.1 Pre-submission checklist (the day before)
   - [ ] Live URL opens in a private window, on mobile data, and on a second device

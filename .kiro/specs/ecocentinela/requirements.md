@@ -67,7 +67,7 @@ Terminology used in the enhancement request versus this spec. The stack stays th
 
 ### D-3. Today's date and schedule
 
-Launch day is 2026-12-07. The deadline gives 39 days. The plan targets a code freeze on January 3 and submission by January 8, leaving a one-week buffer for the Gate 1 to Gate 3 window (Gate 1 is the week of January 18).
+Launch day is 2026-12-07. The deadline gave 39 days. The plan was re-planned on 2026-12-17 (the build started later than planned, and holiday availability is reduced): code freeze on January 6 and submission by January 11 to 12, leaving a three-day buffer for the Gate 1 to Gate 3 window (Gate 1 is the week of January 18).
 
 ---
 
@@ -549,7 +549,7 @@ The thresholds are engineering defaults, not meteorological standards. They SHAL
 | K-8 | Open-Meteo outage or rate limit | Low | No weather | Cache, stale label, simulate mode |
 | K-9 | The new Amplify has few community examples | High | Slower build | Use the Agent Toolkit skill and official docs, spike early in M1 and M2 |
 | K-10 | Private or access-controlled deployment URL | Medium | Judges cannot open the app | Verify access control for the production environment in incognito (task 1.7) |
-| K-11 | Holiday period reduces working days | High | Schedule slip | One-week buffer, MUST/SHOULD/COULD split, freeze on January 3 |
+| K-11 | Holiday period reduces working days | High | Schedule slip | Three-day buffer after the 2026-12-17 re-plan, MUST/SHOULD/COULD split, stretch list and checkpoints in `tasks.md`, project published early (task 1.10), freeze on January 6 |
 | K-12 | Server request time limits shorter than triage plus clustering | Low | Timeouts | Split into separate calls (R1.4 flow), measure in M4 |
 | K-13 | A user submits a staged or unrelated After photo to clear a hazard | Medium | False "resolved" status, damaged trust | Same-scene check, hash and timing checks, location hint, deterministic thresholds, safety-critical categories need a Brigadista, per-user claim cap, Brigadista reopen (R17.5 to R17.9, R17.13) |
 | K-14 | The model cannot reliably compare two images (misses subtle changes) | Medium | Wrong auto-accept or too many reviews | Conservative thresholds, evaluation pairs (R14.5), `needs_review` as the default for doubt, measure the auto-accepted share |

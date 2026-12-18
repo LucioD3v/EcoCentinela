@@ -378,7 +378,7 @@ Tunable constants live in `lib/config.ts` (defaults are listed in `requirements.
 | Category tag `#social-good` on the Builder Center project | `TODO` | Submission screenshot |
 | Original, unpublished work | Yes | Commit history from 2026-12-07 |
 
-Deadline: **January 15**. Internal target: submit by January 8 to 9.
+Deadline: **January 15**. Internal target: submit by January 11 to 12.
 
 ---
 
