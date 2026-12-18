@@ -15,3 +15,9 @@ Amazon Bedrock (us-east-1)
 - Test call: converse, model amazon.nova-lite-v1:0, prompt "Reply with the single word OK."
   reply "OK." | inputTokens 7 | outputTokens 3 | latency 251 ms | exit 0
   (no separate model-access request was needed for Nova Lite)
+
+UPDATE 2026-12-17: budget scope corrected
+- The first version of the budget covered the whole AWS account. This month it already showed about 10.98 USD of gross cost, almost all from the "Kiro" service (the Kiro subscription and agent credits, paid with promotional credits). That made the 5 USD alert meaningless.
+- The budget now filters on the services EcoCentinela can bill outside the Amplify Basic plan: Amazon Bedrock, Amazon Simple Storage Service, AmazonCloudWatch. Credits and refunds stay excluded, so it tracks gross usage. The four notifications are unchanged (actual 50, 80, 100 percent and forecast 100 percent). Current actual spend for those services: 0.001 USD.
+- Add the Amplify and CloudFront service names to the filter after the first deploy, once they show up in Cost Explorer (task 1.5).
+- Promotional credits: the AWS Builder Center credit (200 USD) expires on 2026-12-31. From 2027-01-01 any Bedrock, S3, or CloudWatch charge is billed to the payment method, so the budget alert matters most during the judging weeks.
