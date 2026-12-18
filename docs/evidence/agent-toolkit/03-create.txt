@@ -1,0 +1,44 @@
+Amplify app creation under the aws-amplify skill - 2026-12-17 22:37 (UTC-06:00)
+(Task 1.2 / R15.2 / H-1. Run by the Kiro agent with the aws-amplify skill loaded. Account ID not recorded.)
+
+> aws amplifygen3 app get --app ecocentinela   (before create)
+App 'ecocentinela' not found.   exit 249
+
+> aws amplifygen3 create --name ecocentinela
+Waiting for IAM role to become available...
+
+OK App 'ecocentinela' created successfully.
+
+Configuration file created:
+    amplify.jsonc
+
+Website URL will be created after the first deployment.
+
+Environments created:
+  - preview  (default)
+  - production
+
+Next:
+  Deploy to preview:
+    aws amplifygen3 deploy
+  Deploy to production:
+    aws amplifygen3 deploy -e production
+  Change app settings (build commands, WAF):
+    aws amplifygen3 app edit
+
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+    aws agent-toolkit add-skill --skill-name aws-amplify
+
+> amplify.jsonc written:
+{
+  "name": "ecocentinela",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  }
+}

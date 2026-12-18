@@ -26,8 +26,8 @@ Each row links a real agent action under the skill to its saved output. Add rows
 
 | # | Date | Action | Command run by the agent | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | `TODO` | Create the app | `aws amplifygen3 create --name ecocentinela` | `TODO` (task 1.2) |
-| 2 | `TODO` | First deploy to `preview` | `aws amplifygen3 deploy` | `TODO` (task 1.3) |
+| 1 | 2026-12-17 | Create the app | `aws amplifygen3 create --name ecocentinela` | `evidence/agent-toolkit/03-create.txt` |
+| 2 | 2026-12-17 | First deploy to `preview` | `aws amplifygen3 deploy --logs` | `evidence/agent-toolkit/04-first-deploy.txt` |
 | 3 | `TODO` | Add the backend and run it locally | `aws amplifygen3 local backend add`, `local run` | `TODO` (task 2.1) |
 | 4 | `TODO` | Create a migration | `aws amplifygen3 local migration create --description ...` | `TODO` (task 2.3) |
 | 5 | `TODO` | Connect S3 and Bedrock | `aws amplifygen3 integration connect s3 ...`, `integration connect bedrock ...` | `TODO` (tasks 1.8, 1.9) |

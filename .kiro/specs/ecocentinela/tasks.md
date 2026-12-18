@@ -116,17 +116,17 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
   - _Req: R16, section 6, R13.6_
   - _Design: 3_
 
-- [ ] 1.2 **[EVIDENCE]** Create the Amplify app with the agent and the skill
+- [x] 1.2 **[EVIDENCE]** Create the Amplify app with the agent and the skill
   - In Kiro, ask the agent: "Create an Amplify app named ecocentinela for this folder". The agent runs `aws amplifygen3 create --name ecocentinela`. Commit `amplify.jsonc`.
   - Verify: `amplify.jsonc` exists, `.amplify/` is git-ignored, and the session transcript or screenshot is saved in `docs/evidence/agent-toolkit/03-create.*`.
   - _Req: R15.2, H-1_
 
-- [ ] 1.3 **[EVIDENCE]** Deploy hello-world to `preview`
+- [x] 1.3 **[EVIDENCE]** Deploy hello-world to `preview`
   - Run `aws amplifygen3 deploy` through the agent. Record the `Visit:` URL.
   - Verify: opening the URL shows the scaffold page. Save the command output and a screenshot in `docs/evidence/agent-toolkit/04-first-deploy.*`.
   - _Req: R15.2, R15.3_
 
-- [ ] 1.4 Confirm the Basic plan and capture a baseline of usage
+- [x] 1.4 Confirm the Basic plan and capture a baseline of usage
   - Open the Amplify console plan and usage page. Confirm the account is on Basic. Screenshot all allowances with their current percentages.
   - Verify: `docs/evidence/usage/2026-12-baseline.png` exists and shows "Basic".
   - _Req: R12.1, R12.10, H-2_
