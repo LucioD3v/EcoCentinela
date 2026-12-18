@@ -171,13 +171,13 @@ Goal: a public URL on the Basic plan by day 6, so that the riskiest unknowns (ac
   - Verify: both environments are reachable by an unauthenticated browser, or the exact command and approval needed to make `production` public is documented in the runbook (and approved by the maintainer before use).
   - _Req: R15.4, H-3_
 
-- [ ] 1.8 Create the private S3 bucket and connect it
+- [x] 1.8 Create the private S3 bucket and connect it
   - Create one bucket in the chosen Region with Block Public Access on, default encryption on, a CORS rule that allows `PUT` and `GET` from the preview and production origins and `localhost`, and a lifecycle rule that deletes objects under `demo/` after 7 days and aborts incomplete uploads after 1 day. Then run `aws amplifygen3 integration connect s3 --name ecocentinela-storage --id <bucket> --env preview`.
   - Verify: an unauthenticated `curl` of an object URL returns 403. `aws amplifygen3 integration get --name ecocentinela-storage` lists `BUCKET_NAME` and `BUCKET_REGION`.
   - _Req: R9.3, R2, R12.9_
   - _Design: 2.2, 12_
 
-- [ ] 1.9 Connect Bedrock with a temporary pinned model
+- [x] 1.9 Connect Bedrock with a temporary pinned model
   - Run `aws amplifygen3 integration connect bedrock --name ecocentinela-ai --arn <model or inference profile ARN> --env preview`. Download variables with `aws amplifygen3 var download .env.local --env preview`. Make one image call from a local script with the Converse API.
   - Verify: the script prints a model response and token usage. `BEDROCK_REGION` and `BEDROCK_MODEL_ID` are set. The model is re-pinned in 4.3. (Note: in `us-east-1`, `amazon.nova-lite-v1:0` supports on-demand calls, while Nova 2 Lite needs an inference profile such as `us.amazon.nova-2-lite-v1:0`. Nova Lite was already invoked successfully in task 0.6.)
   - _Req: R3.1, R3.10_

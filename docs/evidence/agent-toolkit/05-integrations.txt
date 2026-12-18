@@ -1,0 +1,41 @@
+S3 and Bedrock integrations connected to the preview environment - 2026-12-17 (UTC-06:00)
+(Tasks 1.8 and 1.9 / R15.2 / R9.3 / R3.10. Run by the Kiro agent with the aws-amplify skill loaded.
+Account ID not recorded. The bucket name is not a secret: the bucket blocks all public access.)
+
+1. Private S3 bucket
+   Created with the AWS CLI, because the Amplify CLI has no bucket commands. The skill says to use
+   the s3 integration for an existing bucket.
+   Bucket:              ecocentinela-media-02374b8d (us-east-1)
+   Block Public Access: all four settings ON
+   Encryption:          SSE-S3 (AES256), bucket key enabled
+   Ownership:           BucketOwnerEnforced (no ACLs)
+   CORS:                PUT, GET, HEAD from https://preview-jlko--ecocentinela.amplify.app,
+                        https://ecocentinela.amplify.app and http://localhost:3000; ExposeHeaders ETag
+   Lifecycle:           objects under demo/ expire after 7 days; incomplete multipart uploads abort after 1 day
+   Anonymous test:      GET of an existing object -> HTTP 403; list bucket -> HTTP 403 (test object deleted)
+
+2. S3 integration
+   > aws amplifygen3 integration connect s3 --name ecocentinela-storage --id ecocentinela-media-02374b8d --env preview
+   OK Created S3 integration 'ecocentinela-storage' (arn:aws:s3:::ecocentinela-media-02374b8d)
+   OK Connected to preview
+   Note from the CLI: the integration variables and session policy reach the app after the next deploy of preview.
+
+3. Bedrock integration (model pinned)
+   > aws amplifygen3 integration connect bedrock --name ecocentinela-ai --app ecocentinela
+       --arn arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0 --env preview
+   OK Created Bedrock integration 'ecocentinela-ai', model amazon.nova-lite-v1:0
+   OK Connected to preview
+   The model is temporary: task 4.3 compares candidate models and re-pins the winner.
+
+4. Variables
+   > aws amplifygen3 var download .env.local --env preview
+   OK Downloaded 4 environment variables to .env.local (git-ignored):
+   BUCKET_NAME, BUCKET_REGION, BEDROCK_REGION, BEDROCK_MODEL_ID
+
+5. Image call through the Converse API (scripts/bedrock-smoke.mjs, synthetic 640x480 drain picture)
+   > node --env-file=.env.local scripts/bedrock-smoke.mjs
+   model amazon.nova-lite-v1:0, region us-east-1, image 19,785 bytes
+   reply: "The image shows a drain with water and debris inside. It does not look like a blocked storm drain. No"
+   input tokens 1,692 | output tokens 24 | model latency 473 ms | wall clock 987 ms | stop reason end_turn
+   Observation for the cost model (task 7.1): one 640x480 image costs about 1.7 K input tokens. The design
+   assumed 1.5 K for the whole triage call, so re-measure with real 1280 px photos in task 4.3.
